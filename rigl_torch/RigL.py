@@ -204,7 +204,10 @@ class RigLScheduler:
         s += 'nonzero_params=' + N_str + ',\n'
         s += 'nonzero_percentages=' + S_str + ',\n'
         s += 'total_nonzero_params=' + ('%i/%i (%.2f%%)' % (total_nonzero, total_params, float(total_nonzero)/float(total_params)*100)) + ',\n'
-        s += 'total_CONV_nonzero_params=' + ('%i/%i (%.2f%%)' % (total_conv_nonzero, total_conv_params, float(total_conv_nonzero)/float(total_conv_params)*100)) + ',\n'
+        if total_conv_params != 0:
+            s += 'total_CONV_nonzero_params=' + ('%i/%i (%.2f%%)' % (total_conv_nonzero, total_conv_params, float(total_conv_nonzero)/float(total_conv_params)*100)) + ',\n'
+        else:
+            s += 'total_CONV_nonzero_params=0/0 (0.00%),\n'
         s += 'step=' + str(self.step) + ',\n'
         s += 'num_rigl_steps=' + str(self.rigl_steps) + ',\n'
         s += 'ignoring_linear_layers=' + str(self.ignore_linear_layers) + ',\n'
